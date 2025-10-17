@@ -1,0 +1,25 @@
+[package]
+name = "fetch-iced"
+version = "0.0.1"
+edition = "2021"
+
+[[bin]]
+name = "fetch-iced"
+path = "src/main.rs"
+
+[features]
+cuda = ["fetch-common/cuda"]
+qnn = ["fetch-common/qnn"]
+tracing = ["fetch-common/tracing"]
+
+[dependencies]
+# Fetch dependencies
+fetch-core = { path = "../fetch/fetch-core" }
+fetch-common = { path = "../fetch/fetch-common" }
+
+anyhow = { version = "1.0.98", features = ["backtrace"] }
+camino = "1.1.9"
+tokio = { version = "1.47.0", features = ["signal", "sync", "rt-multi-thread", "macros"] }
+
+# GUI-specific dependencies
+iced = { version = "0.14.0-dev", git = "https://github.com/iced-rs/iced.git", features = ["image", "tokio", "advanced"] }
